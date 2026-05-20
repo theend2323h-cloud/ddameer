@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>ضمير | Dameer Aura - النزاهة المؤسسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    :root {
+      --gray-deep: #1a1e2b;
+      --gray-dark: #0f121c;
+      --navy-charcoal: #0a0e17;
+      --card-glass: rgba(18, 22, 35, 0.75);
+      --gold-subtle: #d9b48b;
+      --gold-light: #ecd6b0;
+      --text-soft: #eeeeee;
+      --text-muted: #b9b9c5;
+      --radius-xl: 28px;
+      --radius-md: 20px;
+      --nav-height: 74px;
+    }
+ 
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+ 
+    body {
+      background: radial-gradient(circle at 10% 20%, #13182a, #05080f);
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text-soft);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+ 
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: radial-gradient(rgba(217, 180, 139, 0.12) 1px, transparent 1px);
+      background-size: 45px 45px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+ 
+    .navbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      background: rgba(10, 14, 23, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(217, 180, 139, 0.25);
+      transition: 0.2s;
+    }
+ 
+    .navbar.scrolled {
+      background: #060912e6;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+ 
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: linear-gradient(125deg, #ffffff, var(--gold-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      flex-shrink: 0;
+    }
+ 
+    .logo span {
+      color: var(--gold-subtle);
+      -webkit-text-fill-color: var(--gold-subtle);
+    }
+ 
+    .nav-menu {
+      display: flex;
+      gap: 1.7rem;
+      list-style: none;
+    }
+ 
+    .nav-menu a {
+      color: #e2dbd0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+ 
+    .nav-menu a:hover {
+      color: var(--gold-light);
+    }
+ 
+    .mobile-toggle {
+      display: none;
+      background: rgba(217, 180, 139, 0.12);
+      border: 1px solid rgba(217, 180, 139, 0.45);
+      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.7rem;
+      color: var(--gold-light);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+ 
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: calc(var(--nav-height) + 0.6rem);
+      right: 1rem;
+      left: 1rem;
+      background: #0d1221f2;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-radius: 28px;
+      border: 1px solid rgba(217, 180, 139, 0.3);
+      padding: 1rem;
+      z-index: 999;
+      flex-direction: column;
+      gap: 0.4rem;
+      transform: translateY(-18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+    }
+ 
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+ 
+    .mobile-drawer a {
+      padding: 0.8rem;
+      border-bottom: 1px solid rgba(217, 180, 139, 0.2);
+      font-weight: 800;
+      color: #f0e7db;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+ 
+    .mobile-drawer a i {
+      width: 24px;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+ 
+    /* قسم فيو بوستراتي */
+    .view-posts-section {
+      margin-top: 1rem;
+    }
+    .posts-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .post-card {
+      background: linear-gradient(145deg, rgba(18, 22, 35, 0.9), rgba(10, 14, 27, 0.95));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 36px;
+      border: 1px solid rgba(217, 180, 139, 0.35);
+      overflow: hidden;
+      width: 340px;
+      max-width: 100%;
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.4);
+    }
+    .post-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-subtle);
+      box-shadow: 0 28px 40px -15px rgba(0,0,0,0.6);
+    }
+    .poster-content {
+      padding: 1.6rem 1.3rem 1.3rem;
+      text-align: center;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .poster-1 {
+      background: linear-gradient(135deg, #1e1b2e, #0f0c1f);
+      border-bottom: 3px solid var(--gold-subtle);
+    }
+    .poster-1 .quote-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #f3e5c9;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .poster-1 .quote-sub {
+      font-size: 0.9rem;
+      color: #c7bfa6;
+      border-top: 1px dashed rgba(217,180,139,0.4);
+      padding-top: 0.8rem;
+      display: inline-block;
+    }
+    .poster-2 {
+      background: radial-gradient(ellipse at 30% 40%, #201e35, #0b0920);
+      border-bottom: 3px solid #c5a86a;
+    }
+    .poster-2 .slogan {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .poster-2 .slogan small {
+      font-size: 0.9rem;
+      display: block;
+      color: #d8c99e;
+    }
+    .poster-3 {
+      background: linear-gradient(125deg, #19223b, #0a0e1c);
+      border-bottom: 3px solid #e2bc7c;
+    }
+    .poster-3 .month {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--gold-subtle);
+      text-transform: uppercase;
+    }
+    .poster-3 .day-number {
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1;
+      margin: 0.2rem 0;
+      font-family: 'Playfair Display', serif;
+    }
+    .poster-3 .title-ar {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0.3rem 0;
+    }
+    .poster-3 .wisdom-text {
+      font-size: 0.85rem;
+      color: #ddd0b6;
+      margin-top: 1rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(217,180,139,0.3);
+    }
+    .insta-embed-container {
+      margin-top: 12px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.4);
+      padding: 6px;
+      border: 1px solid rgba(217,180,139,0.3);
+    }
+    .insta-embed-placeholder {
+      width: 100%;
+      background: #151e2c;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      padding: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .insta-embed-placeholder i {
+      font-size: 1.1rem;
+    }
+    .instagram-media-iframe {
+      width: 100%;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .post-stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 0.7rem 1rem;
+      background: rgba(0, 0, 0, 0.5);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(217, 180, 139, 0.2);
+    }
+    .post-stats span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .post-stats i {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+    .fake-link-hint {
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.7rem;
+      color: var(--gold-subtle);
+      background: rgba(0,0,0,0.35);
+      font-weight: 500;
+    }
+ 
+    section {
+      padding: 4rem 1.2rem;
+    }
+ 
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+ 
+    .hero {
+      min-height: 100svh;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding-top: calc(var(--nav-height) + 2rem);
+      padding-bottom: 2rem;
+    }
+ 
+    .hero .container {
+      width: 100%;
+    }
+ 
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 180, 139, 0.12);
+      border-radius: 40px;
+      padding: 0.25rem 1.2rem;
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(217, 180, 139, 0.4);
+      margin-bottom: 1rem;
+    }
+ 
+    .hero h1 {
+      font-size: clamp(2rem, 9vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #faf6ef, var(--gold-light), #e9c48b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+ 
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #cfcdc1;
+      margin-top: 0.5rem;
+    }
+ 
+    .hero-desc {
+      max-width: 680px;
+      margin: 1.2rem auto 0;
+      color: var(--text-muted);
+    }
+ 
+    .stats-grid, .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+ 
+    .stat-card, .service-card, .quote-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(217, 180, 139, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 1.3rem;
+      transition: 0.25s;
+    }
+ 
+    .stat-card:hover, .service-card:hover {
+      border-color: rgba(217, 180, 139, 0.6);
+      transform: translateY(-5px);
+    }
+ 
+    .section-tag {
+      color: var(--gold-subtle);
+      font-size: 0.7rem;
+      letter-spacing: 0.1rem;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+ 
+    .section-title {
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+ 
+    .two-columns {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+ 
+    .sticky-note {
+      position: sticky;
+      top: calc(var(--nav-height) + 1rem);
+    }
+ 
+    .icon-xl {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+    }
+ 
+    .tabs-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.8rem 0 1.2rem;
+    }
+ 
+    .tab {
+      background: transparent;
+      border: 1px solid rgba(217, 180, 139, 0.4);
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      color: #e9dfd3;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+ 
+    .tab.active,
+    .tab:hover {
+      background: var(--gold-subtle);
+      color: #0c0f19;
+      border-color: transparent;
+    }
+ 
+    .panel {
+      display: none;
+    }
+ 
+    .panel.active-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+ 
+    .survey-luxury {
+      background: linear-gradient(145deg, rgba(22, 28, 45, 0.85), rgba(10, 14, 27, 0.95));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 42px;
+      border: 1px solid rgba(217, 180, 139, 0.45);
+      padding: 1.8rem;
+      margin-top: 1rem;
+      transition: all 0.2s;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+ 
+    .survey-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dashed rgba(217, 180, 139, 0.4);
+      padding-bottom: 0.7rem;
+    }
+ 
+    .survey-icon {
+      font-size: 2.8rem;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    }
+ 
+    .survey-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #fff, var(--gold-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+ 
+    .survey-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+ 
+    .survey-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+ 
+    .survey-questions-preview {
+      flex: 2;
+      min-width: 200px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 28px;
+      padding: 1rem 1.5rem;
+      border-right: 3px solid var(--gold-subtle);
+    }
+ 
+    .preview-list {
+      list-style: none;
+      margin: 0.8rem 0;
+    }
+ 
+    .preview-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+      color: #e0d9ce;
+    }
+ 
+    .preview-list li::before {
+      content: "✦";
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+ 
+    .survey-cta {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+    }
+ 
+    .survey-button {
+      background: linear-gradient(105deg, #d9b48b, #e9c793);
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #0c0f19;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Tajawal', sans-serif;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+ 
+    .survey-button:hover {
+      transform: scale(1.02);
+      filter: brightness(1.05);
+    }
+ 
+    .inspire-message {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      background: rgba(217, 180, 139, 0.1);
+      border-radius: 32px;
+      padding: 0.7rem 1.2rem;
+      text-align: center;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+ 
+    .campaign-social-card {
+      margin-top: 2.5rem;
+      background: rgba(18, 22, 35, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      border: 1px solid rgba(217, 180, 139, 0.5);
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+    }
+    .campaign-social-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #ecd6b0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .campaign-social-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .double-social {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.7rem;
+    }
+    .social-lux-btn {
+      background: rgba(10, 14, 27, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(217, 180, 139, 0.6);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--gold-light);
+      transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .social-lux-btn i {
+      font-size: 1.5rem;
+    }
+    .social-lux-btn:hover {
+      background: var(--gold-subtle);
+      color: #0c0f19;
+      border-color: var(--gold-subtle);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+ 
+    .footer {
+      background: #060912e6;
+      border-top: 1px solid rgba(217, 180, 139, 0.2);
+      padding: 1.5rem;
+      text-align: center;
+    }
+ 
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+    }
+ 
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+ 
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+ 
+    /* ===== TABLET: iPad / iPad Pro ===== */
+    @media (min-width: 861px) and (max-width: 1200px) {
+      .nav-menu {
+        gap: 1.1rem;
+      }
+      .nav-menu a {
+        font-size: 0.82rem;
+      }
+      .two-columns {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 1.5rem;
+      }
+      .posts-showcase {
+        gap: 1.5rem;
+      }
+      .post-card {
+        width: 300px;
+      }
+      .survey-luxury {
+        padding: 1.4rem;
+      }
+      .survey-title {
+        font-size: 1.4rem;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+ 
+    /* ===== MOBILE / TABLET BREAKPOINT ===== */
+    @media (max-width: 860px) {
+      .nav-menu, .navbar > .insta-btn {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .mobile-drawer {
+        display: flex;
+      }
+      .two-columns {
+        grid-template-columns: 1fr;
+      }
+      .sticky-note {
+        position: static;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .survey-preview {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .survey-cta {
+        text-align: center;
+      }
+      .survey-questions-preview {
+        min-width: unset;
+      }
+      .posts-showcase {
+        gap: 1.3rem;
+      }
+      .post-card {
+        width: 300px;
+      }
+      .poster-2 .slogan {
+        font-size: 1.5rem;
+      }
+      .poster-3 .day-number {
+        font-size: 3rem;
+      }
+    }
+ 
+    /* ===== SMALL MOBILE ===== */
+    @media (max-width: 520px) {
+      :root {
+        --nav-height: 64px;
+      }
+      section {
+        padding: 2.5rem 0.9rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabs-group {
+        flex-direction: column;
+      }
+      .tab {
+        width: 100%;
+        text-align: center;
+      }
+      .double-social {
+        flex-direction: column;
+        align-items: center;
+      }
+      .post-card {
+        width: 100%;
+        border-radius: 24px;
+      }
+      .poster-content {
+        min-height: 300px;
+        padding: 1.2rem 1rem 1rem;
+      }
+      .poster-1 .quote-main {
+        font-size: 1.2rem;
+      }
+      .poster-2 .slogan {
+        font-size: 1.35rem;
+      }
+      .poster-3 .day-number {
+        font-size: 2.8rem;
+      }
+      .poster-3 .title-ar {
+        font-size: 1.3rem;
+      }
+      .survey-luxury {
+        padding: 1.2rem;
+        border-radius: 28px;
+      }
+      .survey-title {
+        font-size: 1.3rem;
+      }
+      .survey-icon {
+        font-size: 2rem;
+      }
+      .survey-button {
+        font-size: 0.95rem;
+        padding: 0.8rem 1.4rem;
+        width: 100%;
+        justify-content: center;
+      }
+      .campaign-social-card {
+        border-radius: 32px;
+        padding: 1.4rem 1rem;
+      }
+      .social-lux-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: clamp(1.7rem, 10vw, 2.5rem);
+      }
+      .section-title {
+        font-size: clamp(1.4rem, 6vw, 2rem);
+      }
+      .logo {
+        font-size: 1.3rem;
+      }
+      .panel.active-panel {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+ 
+    /* ===== VERY SMALL SCREENS (Galaxy S, iPhone SE) ===== */
+    @media (max-width: 380px) {
+      .navbar {
+        padding: 0 1rem;
+      }
+      .logo {
+        font-size: 1.1rem;
+      }
+      .hero h1 {
+        font-size: clamp(1.5rem, 11vw, 2rem);
+      }
+      .survey-luxury {
+        border-radius: 20px;
+      }
+      .post-card {
+        border-radius: 18px;
+      }
+    }
+ 
+    /* ===== LARGE SCREENS / 4K ===== */
+    @media (min-width: 1600px) {
+      .container {
+        max-width: 1440px;
+      }
+      .hero h1 {
+        font-size: 5.5rem;
+      }
+    }
+ 
+    /* ===== SAFE AREA (iPhone notch/home bar) ===== */
+    @supports (padding: max(0px)) {
+      .navbar {
+        padding-left: max(1.5rem, env(safe-area-inset-left));
+        padding-right: max(1.5rem, env(safe-area-inset-right));
+      }
+      .footer {
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      }
+      .mobile-drawer {
+        left: max(1rem, env(safe-area-inset-left));
+        right: max(1rem, env(safe-area-inset-right));
+      }
+    }
+ 
+    /* ===== LANDSCAPE MOBILE ===== */
+    @media (max-width: 860px) and (orientation: landscape) {
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-height) + 1.5rem);
+        padding-bottom: 2rem;
+      }
+      :root {
+        --nav-height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="ambient-bg"></div>
+ 
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo">ضمير <span>Aura</span></a>
+  <ul class="nav-menu">
+    <li><a href="#core">الحوكمة</a></li>
+    <li><a href="#lead">القيادة</a></li>
+    <li><a href="#responsibility">المسؤولية</a></li>
+    <li><a href="#whom-we-serve">من نخدم</a></li>
+  </ul>
+  <button class="mobile-toggle" id="menuToggle">☰</button>
+</nav>
+ 
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#core"><i class=""></i> الحوكمة</a>
+  <a href="#lead"><i class=""></i> القيادة</a>
+  <a href="#responsibility"><i class=""></i> المسؤولية</a>
+  <a href="#whom-we-serve"><i class=""></i> من نخدم</a>
+  <a href="#view-posts"><i class=" "></i> فيو بوستراتي</a>
+  <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i> إنستغرام</a>
+  <a href="https://www.facebook.com/share/1BEco6nmKb/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i> فيسبوك</a>
+  <a href="#campaign-engage" style="background:#d9b48b20; justify-content:center; border-radius:40px;"><i class=""></i> رحلة الضمير</a>
+</div>
+ 
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">مبادرة الضمير المؤسسي</div>
+      <h1>جوهر المسؤولية<br> <span style="color: #ecd6b0;">بلا شعارات</span></h1>
+      <p class="hero-sub">Quilty Conscious  </p>
+      <p class="hero-desc">نحو ثقافة نزاهة معاشة، حيث القياس الحقيقي هو الأثر الإنساني قبل كل شيء.</p>
+    </div>
+  </section>
+ 
+  <section id="core">
+    <div class="container">
+      <div class="reveal"><p class="section-tag">أساس الجودة المؤسسية</p><h2 class="section-title">حوكمة <span style="color: #ecd6b0;">متجددة</span></h2><p class="section-desc">إطار أخلاقي شفاف، لا مجرد وثائق.</p></div>
+      <div class="cards-grid">
+        <div class="service-card reveal"><div class="icon-xl"></div><h3>البوصلة الأخلاقية</h3><p>تحليل الفجوات القيمية وإعادة بناء الثقة.</p></div>
+        <div class="service-card reveal"><div class="icon-xl"></div><h3>سياسات نزاهة</h3><p>تطبيق الحوكمة كسلوك يومي داخل المؤسسات.</p></div>
+        <div class="service-card reveal"><div class="icon-xl"></div><h3>مراجعة مستقلة</h3><p>مراجعة عميقة للأنظمة لضمان العدالة.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="lead">
+    <div class="container two-columns">
+      <div class="sticky-note reveal">
+        <p class="section-tag">القيادة الأصيلة</p>
+        <h2 class="section-title"><strong>ض</strong>مير <span style="color: #ecd6b0;">مؤنب</span></h2>
+        <p class="section-desc">صوتك الداخلي هو بداية التحول. أثر برؤيتك.</p>
+      </div>
+      <div class="reveal">
+        <div class="survey-luxury">
+          <div class="survey-header">
+            <span class="survey-icon">📋</span>
+            <div>
+              <div class="survey-title">استبيان الضمير المؤنب</div>
+              <div class="survey-sub">الضمير.. هو صدى الداخل — شاركنا صوتك</div>
+            </div>
+          </div>
+          <div class="survey-preview">
+            <div class="survey-questions-preview">
+              <div style="font-weight: 700; color: var(--gold-light); margin-bottom: 6px;">محاور الاستبيان:</div>
+              <ul class="preview-list">
+                <li>ما فئتك المستهدفة؟</li>
+                <li>شو يعني ضمير بالنسبة الك؟</li>
+                <li>ما أهمية وجود موقع إلكتروني يناقش قضايا الضمير؟</li>
+                <li>ما الشعور الذي تتوقع أن يوصله لك الموقع؟</li>
+                <li>هل تعتقد أن الضمير يؤثر على قرارات الإنسان اليومية؟</li>
+                <li>تقييم الاستبيان + الاسم (اختياري)</li>
+              </ul>
+              <div style="font-size: 0.75rem; margin-top: 8px; color: #cfcdc1;">رحلتنا تبدأ بصدق إجاباتك</div>
+            </div>
+            <div class="survey-cta">
+              <a href="https://forms.gle/WKZerHouaGSK8pEi7" target="_blank" class="survey-button">شارك بضميرك ←</a>
+              <div style="margin-top: 12px; font-size: 0.7rem; color: var(--text-muted);">يستغرق دقيقتين</div>
+            </div>
+          </div>
+          <div class="inspire-message">"الضمير هو الصوت الخفي الذي يرسم بوصلتنا نحو النزاهة" – كن جزءًا من التغيير.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="responsibility">
+    <div class="container">
+      <div class="reveal"><p class="section-tag">ما بعد المسؤولية التقليدية</p><h2 class="section-title">مجتمع <span style="color: #ecd6b0;">يستحق الأثر</span></h2><p class="section-desc">استدامة القيم والأثر الحقيقي.</p></div>
+      <div class="cards-grid">
+        <div class="service-card reveal"><div class="icon-xl"></div><h3>شراكات مجتمعية</h3><p>تمكين المبادرات التي تعكس جوهر النزاهة.</p></div>
+        <div class="service-card reveal"><div class="icon-xl"></div><h3>استدامة القيم</h3><p>أنظمة حوكمة تستمر عبر القيادات المتغيرة.</p></div>
+        <div class="service-card reveal"><div class="icon-xl"></div><h3>قياس الأثر الأخلاقي</h3><p>مؤشرات ثقة ونزاهة قابلة للتقييم.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="whom-we-serve">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-tag">لمن نصنع الفرق</p>
+        <h2 class="section-title">من <span style="color: #ecd6b0;">نخدم</span></h2>
+        <p class="section-desc">شركاؤنا في بناء ثقافة الضمير المؤسسي.</p>
+      </div>
+ 
+      <div class="tabs-group reveal">
+        <button class="tab active" data-tab="gov">القطاع الحكومي</button>
+        <button class="tab" data-tab="private">الشركات الكبرى</button>
+        <button class="tab" data-tab="startup">المنشآت الناشئة</button>
+      </div>
+ 
+      <div class="panel active-panel" id="gov">
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>وزارات وهيئات</h4>
+          <p>نظم حوكمة شفافة ومعززة للنزاهة.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>جهات تنظيمية</h4>
+          <p>رقابة أخلاقية تعزز الثقة المجتمعية.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>تعليم حكومي</h4>
+          <p>ترسيخ مبادئ النزاهة في الأجيال القادمة.</p>
+        </div>
+      </div>
+ 
+      <div class="panel" id="private">
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>شركات متعددة الجنسيات</h4>
+          <p>معايير عالمية بأصالة محلية.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>مؤسسات مالية</h4>
+          <p>امتثال أخلاقي واستدامة سمعة.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>تطوير عقاري</h4>
+          <p>بناء مستدام دون المساس بالقيم.</p>
+        </div>
+      </div>
+ 
+      <div class="panel" id="startup">
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>شركات ناشئة</h4>
+          <p>تأسيس ثقافة أخلاقية من اليوم الأول.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-xl"></div>
+          <h4>نمو سريع</h4>
+          <p>الحفاظ على القيم الأصيلة أثناء التوسع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="view-posts">
+    <div class="container view-posts-section">
+      <div class="reveal">
+        <p class="section-tag"></p>
+        <h2 class="section-title">حملة <span style="color: #ecd6b0;">البوسترات</span></h2>
+        <p class="section-desc"></p>
+      </div>
+      <div class="posts-showcase reveal">
+        <div class="post-card">
+          <div class="poster-content poster-1">
+            <div class="quote-main">"توقّف عن لوم نفسك باستمرار.<br> اجعل ذلك فرصة للتأمل والتعلم"</div>
+            <div class="quote-sub"></div>
+            <div class="insta-embed-container" id="instaEmbed1">
+              <div class="insta-embed-placeholder" data-instagram-url="https://www.instagram.com/p/DYg0s3WMgsn/embed">
+                <i class="fab fa-instagram"></i> عرض المنشور على إنستغرام
+              </div>
+            </div>
+          </div>
+          <div class="post-stats"><span><i class=" "></i> </span><span><i class=" "></i> </span><span><i class=""></i> </span></div>
+          <div class="fake-link-hint">   </div>
+        </div>
+        <div class="post-card">
+          <div class="poster-content poster-2">
+            <div class="slogan">الضمير..<br> <small>هو صدى الداخل</small></div>
+            <div style="margin-top: 12px; font-size: 0.8rem; color:#d6c9ac;">" "</div>
+            <div class="insta-embed-container" id="instaEmbed2">
+              <div class="insta-embed-placeholder" data-instagram-url="https://www.instagram.com/p/DYg04IRM0y9/embed">
+                <i class="fab fa-instagram"></i> عرض المنشور على إنستغرام
+              </div>
+            </div>
+          </div>
+          <div class="post-stats"><span><i class=""></i> </span><span><i class=""></i> </span><span><i class=""></i> </span></div>
+          <div class="fake-link-hint"> </div>
+        </div>
+        <div class="post-card">
+          <div class="poster-content poster-3">
+            <div class="month">أبريل</div>
+            <div class="day-number">5</div>
+            <div class="title-ar">اليوم العالمي<br>للضمير</div>
+            <div class="wisdom-text">"الضمير هو ميزان الإنسان حين تغيب العيون،<br> فإذا استيقظ .. أضاء العالم"</div>
+            <div class="insta-embed-container" id="instaEmbed3">
+              <div class="insta-embed-placeholder" data-instagram-url="https://www.instagram.com/p/DYgu-0KjHFv/embed">
+                <i class="fab fa-instagram"></i> عرض المنشور على إنستغرام
+              </div>
+            </div>
+          </div>
+          <div class="post-stats"><span><i class=""></i> </span><span><i class=""></i> </span><span><i class=""></i> </span></div>
+          <div class="fake-link-hint"> </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="campaign-engage" style="text-align: center;">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-tag">حملة الضمير المؤنب</p>
+        <h2 class="section-title">أنت <span style="color: #ecd6b0;">الفرق</span></h2>
+        <p class="section-desc" style="max-width: 600px; margin:0.5rem auto;">انضم إلى رحلة إعادة تعريف النزاهة المؤسسية. معاً نصنع أثراً لا يمحى.</p>
+        <div class="campaign-social-card">
+          <h3><i class="g"></i> استكشف  حملتنا</h3>
+          <p>تابع حملتنا عبر منصاتنا الرسمية</p>
+          <div class="double-social">
+            <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank" class="social-lux-btn"><i class="fab fa-instagram"></i> </a>
+            <a href="https://www.facebook.com/share/1BEco6nmKb/?mibextid=wwXIfr" target="_blank" class="social-lux-btn"><i class="fab fa-facebook-f"></i> </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+ 
+<footer class="footer">
+  <div class="footer-flex container">
+    <span class="logo" style="font-size:1.2rem;">ضمير <span>Aura</span></span>
+    <span>© 2026</span>
+    <div style="display: flex; gap: 1rem;">
+      <a href="https://www.instagram.com/dameer.aura?igsh=dnZ0dzJpOXkzMjVu&utm_source=qr" target="_blank" style="color: var(--gold-light); text-decoration: none;"><i class=""></i></a>
+      <a href="https://www.facebook.com/share/1BEco6nmKb/?mibextid=wwXIfr" target="_blank" style="color: var(--gold-light); text-decoration: none;"><i class=""></i></a>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  (function() {
+    const navbar = document.getElementById('navbar');
+    const toggleBtn = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileDrawer');
+ 
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 55));
+    if(toggleBtn) toggleBtn.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+      toggleBtn.textContent = drawer.classList.contains('open') ? '✕' : '☰';
+    });
+    document.querySelectorAll('.mobile-drawer a').forEach(link => link.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      if(toggleBtn) toggleBtn.textContent = '☰';
+    }));
+ 
+    // tabs
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        panels.forEach(p => p.classList.remove('active-panel'));
+        const activePanel = document.getElementById(target);
+        if(activePanel) activePanel.classList.add('active-panel');
+      });
+    });
+ 
+    // reveal scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: "0px 0px -20px 0px" });
+    reveals.forEach(r => obs.observe(r));
+ 
+    // smooth hash scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if(!hash || hash === "#") return;
+        const target = document.querySelector(hash);
+        if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+ 
+    // Instagram embeds
+    function loadInstagramEmbed(container, url) {
+      if(!container) return;
+      const placeholder = container.querySelector('.insta-embed-placeholder');
+      if(!placeholder) return;
+      const finalUrl = url || placeholder.dataset.instagramUrl;
+      if(!finalUrl) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = finalUrl;
+      iframe.classList.add('instagram-media-iframe');
+      iframe.style.width = '100%';
+      iframe.style.height = '480px';
+      iframe.style.border = 'none';
+      iframe.style.overflow = 'hidden';
+      iframe.setAttribute('scrolling', 'no');
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allowtransparency', 'true');
+      iframe.setAttribute('allow', 'encrypted-media');
+      container.innerHTML = '';
+      container.appendChild(iframe);
+    }
+ 
+    const embedContainers = [
+      { el: document.getElementById('instaEmbed1'), url: 'https://www.instagram.com/p/DYg0s3WMgsn/embed' },
+      { el: document.getElementById('instaEmbed2'), url: 'https://www.instagram.com/p/DYg04IRM0y9/embed' },
+      { el: document.getElementById('instaEmbed3'), url: 'https://www.instagram.com/p/DYgu-0KjHFv/embed' }
+    ];
+    embedContainers.forEach(({ el, url }) => {
+      if(el) loadInstagramEmbed(el, url);
+    });
+  })();
+</script>
+</body>
+</html>
